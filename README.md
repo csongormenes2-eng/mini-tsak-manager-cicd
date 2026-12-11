@@ -1,6 +1,6 @@
 # Study Planner
 
-Egyszerű, böngészőben futó tanulási feladat- és határidőkezelő alkalmazás, GitHub Actions CI/CD folyamattal.
+Tanulási feladat- és határidőkezelő webalkalmazás Node.js 22 alapon, Docker konténerrel és GitHub Actions CI/CD folyamattal.
 
 ## Funkciók
 - Tanulási feladatok létrehozása és listázása
@@ -28,12 +28,14 @@ docker run --rm -p 8080:8080 study-planner:local
 ## CI/CD
 A `.github/workflows/ci.yml` workflow push, pull request és kézi indítás esetén fut. A folyamat buildel, tesztel, Docker image-et készít, elindítja azt a GitHub Actions runneren, majd HTTP smoke teszttel ellenőrzi a fő funkciókat. Main ágra történő push esetén a Docker image TAR artifactként is feltöltésre kerül.
 
+## Telepítési hatókör – fontos
+A jelenlegi megoldás a GitHub Actions futtatókörnyezetében ideiglenesen elindítja a Docker-konténert, majd health checkkel és CRUD smoke teszttel ellenőrzi. A konténer a workflow végén leáll. Ez automatizált CI-sandbox telepítés és ellenőrzés, **nem állandó, nyilvánosan elérhető felhős hosting**. Külső felhőplatformra történő tartós deployment nincs beállítva.
+
+Az alkalmazás jelenleg memóriában tárolja az adatokat, ezért újraindításkor a felvitt adatok elvesznek.
+
 ## Dokumentáció
 - [Teljes projekt-dokumentáció](docs/PROJECT_DOCUMENTATION.md)
 - [Architektúra](docs/ARCHITECTURE.md)
 - [Futtatási útmutató](docs/RUNBOOK.md)
 - [Elevator pitch](docs/PITCH.md)
 - [CI/CD validációs jegyzőkönyv](docs/VALIDATION.md)
-
-## Fontos korlát
-Az alkalmazás jelenleg memóriában tárolja az adatokat. A CI-sandbox csak a workflow futása alatt él, nem állandó publikus szolgáltatás.
