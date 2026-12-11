@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tanulási feladatok és határidők egyszerű kezelése.">
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">TANULÁSI MUNKATÉR</p>
+        <h1>Study Planner</h1>
+        <p class="subheading">Tartsd kézben a feladataidat és a határidőidet.</p>
+      </div>
+      <div class="date-chip" id="today"></div>
+    </header>
+
+    <section class="stats" aria-label="Összesítés">
+      <article class="stat"><span>Összes feladat</span><strong id="total-count">0</strong></article>
+      <article class="stat"><span>Folyamatban</span><strong id="active-count">0</strong></article>
+      <article class="stat"><span>Lezárva</span><strong id="done-count">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">TERVEZÉS</p><h2>Új tanulási feladat</h2></div>
+      </div>
+      <form id="task-form" class="task-form">
+        <label>Feladat címe<input name="title" maxlength="120" placeholder="Pl. Történelem tételek átismétlése" required></label>
+        <label>Határidő<input name="dueDate" type="date" required></label>
+        <label class="wide">Leírás<textarea name="description" maxlength="500" rows="2" placeholder="Mit kell elvégezned?"></textarea></label>
+        <label>Prioritás<select name="priority"><option value="low">Alacsony</option><option value="medium" selected>Közepes</option><option value="high">Magas</option></select></label>
+        <button type="submit">+ Feladat hozzáadása</button>
+      </form>
+      <p id="message" class="message" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading list-heading">
+        <div><p class="eyebrow">ÁTTEKINTÉS</p><h2>Feladataim</h2></div>
+        <select id="filter" aria-label="Szűrés állapot szerint">
+          <option value="all">Minden feladat</option><option value="todo">Teendő</option><option value="in-progress">Folyamatban</option><option value="done">Lezárva</option>
+        </select>
+      </div>
+      <div id="task-list" class="task-list"><p class="empty">Betöltés…</p></div>
+    </section>
+    <footer>Study Planner · DevOps projekt · Az adatok a futó alkalmazáspéldány memóriájában tárolódnak.</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "study-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Egyszeru tanulasi feladat- es hatarido kezelo alkalmazas DevOps CI/CD bemutatashoz.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "build": "node --check src/server.js && node --check src/task-service.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
