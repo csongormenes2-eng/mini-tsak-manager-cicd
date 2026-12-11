@@ -114,13 +114,14 @@ A pipeline lépései:
 
 ## 9. A futások bizonyítékai
 
-A GitHub Actions futási eredményei:
+A GitHub Actions futási eredményei közvetlenül megtekinthetők:
 
 - [#1 – automatikus push futás](https://github.com/csongormenes2-eng/mini-tsak-manager-cicd/actions/runs/48868513268)
 - [#2 – kézi indítás](https://github.com/csongormenes2-eng/mini-tsak-manager-cicd/actions/runs/48868914072)
-- [#3 – dokumentációs push](https://github.com/csongormenes2-eng/mini-tsak-manager-cicd/actions/runs/48869370340)
+- [#4 – teljes projekt-dokumentáció feltöltése](https://github.com/csongormenes2-eng/mini-tsak-manager-cicd/actions/runs/48871157087)
+- [#5 – README frissítése](https://github.com/csongormenes2-eng/mini-tsak-manager-cicd/actions/runs/48871175962)
 
-Az első futás naplója alapján:
+A GitHub Actions felületén a felsorolt futások sikeres (success) eredménnyel zárultak. Az első futás részletes naplója alapján:
 - a build/szintaxisellenőrzés sikeres;
 - 9 egységteszt sikeres, 0 sikertelen;
 - a Docker image elkészült;
@@ -131,9 +132,11 @@ Az első futás naplója alapján:
 
 A feltöltött artifact neve a commit SHA-t tartalmazza. A GitHub által jelzett ZIP méret 61 830 152 bájt, a megőrzési idő hét nap.
 
-## 10. Sandbox és telepítési hatókör
+## 10. Sandbox és telepítési hatókör – fontos pontosítás
 
-A workflow a Docker image-et a GitHub Actions runneren elindítja, és a működését valódi HTTP-kérésekkel ellenőrzi. Ez CI-sandbox telepítésnek tekinthető. A runner és a konténer a workflow végén leáll, ezért ez nem állandó, nyilvánosan elérhető webes hosting. A projekt igazolt eredménye a pipeline-on belüli konténeres telepítés, ellenőrzés és artifact előállítás.
+A workflow a Docker image-et a GitHub Actions runneren elindítja, és a működését valódi HTTP-kérésekkel ellenőrzi. Ez a feladatkiírásban szereplő CI-sandbox telepítést és annak ellenőrzését valósítja meg.
+
+A runner és a konténer a workflow végén leáll, ezért ez **nem állandó, nyilvánosan elérhető webes hosting**, és nem állítjuk, hogy a konténer a GitHub Actions futásán kívül is folyamatosan fut. Külső felhőplatformra történő tartós deployment nincs beállítva. Ha az oktató a CI-sandboxon túl külön, állandó felhős szolgáltatást is elvár, az további feladat lenne.
 
 ## 11. Biztonság, korlátok és továbbfejlesztés
 
