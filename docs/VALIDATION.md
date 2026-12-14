@@ -1,6 +1,6 @@
 # CI/CD ellenőrzési jegyzőkönyv
 
-Ellenőrzés dátuma: 2026. december 11.
+Ellenőrzés dátuma: 2026. december 14.
 
 ## Eredmény
 
@@ -10,6 +10,7 @@ A GitHub Actions **Study Planner CI/CD** workflow több alkalommal sikeresen lef
 - [#2 – kézi indítás](https://github.com/csongormenes2-eng/mini-tsak-manager-cicd/actions/runs/48868914072): sikeres.
 - [#4 – projekt-dokumentáció feltöltése](https://github.com/csongormenes2-eng/mini-tsak-manager-cicd/actions/runs/48871157087): sikeres.
 - [#5 – README frissítése](https://github.com/csongormenes2-eng/mini-tsak-manager-cicd/actions/runs/48871175962): sikeres.
+- [#9 – Docker image és forráscsomag feltöltése](https://github.com/csongormenes2-eng/mini-tsak-manager-cicd/actions/runs/49257268860): sikeres.
 
 Az első futás részletes naplójában az alábbiak igazoltak:
 
@@ -22,7 +23,7 @@ Az első futás részletes naplójában az alábbiak igazoltak:
 
 ## Artifact
 
-A kezdeti push futás sikeresen feltöltötte a Docker image TAR állományt GitHub Actions artifactként.
+A kezdeti push futás sikeresen feltöltötte a Docker image TAR állományt GitHub Actions artifactként. A frissített #9 futás ezen felül külön ZIP-csomagban a teljes forráskódot és konfigurációkat is közzétette.
 
 Artifact neve: `study-planner-image-1c4384ce4c5a50da5ce6d41ec43ad60a2af5a47f`
 
