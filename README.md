@@ -26,7 +26,7 @@ docker run --rm -p 8080:8080 study-planner:local
 ```
 
 ## CI/CD
-A `.github/workflows/ci.yml` workflow push, pull request és kézi indítás esetén fut. A folyamat buildel, tesztel, Docker image-et készít, elindítja azt a GitHub Actions runneren, majd HTTP smoke teszttel ellenőrzi a fő funkciókat. Main ágra történő push esetén a Docker image TAR artifactként is feltöltésre kerül.
+A `.github/workflows/ci.yml` workflow push, pull request és kézi indítás esetén fut. A folyamat buildel, tesztel, Docker image-et készít, elindítja azt a GitHub Actions runneren, majd HTTP smoke teszttel ellenőrzi a fő funkciókat. Main ágra történő push esetén a Docker image TAR artifactként és a teljes forráskód ZIP-csomagként is feltöltésre kerül. Mindkét artifact 90 napig érhető el a GitHub Actions futás oldalán.
 
 ## Telepítési hatókör – fontos
 A jelenlegi megoldás a GitHub Actions futtatókörnyezetében ideiglenesen elindítja a Docker-konténert, majd health checkkel és CRUD smoke teszttel ellenőrzi. A konténer a workflow végén leáll. Ez automatizált CI-sandbox telepítés és ellenőrzés, **nem állandó, nyilvánosan elérhető felhős hosting**. Külső felhőplatformra történő tartós deployment nincs beállítva.
