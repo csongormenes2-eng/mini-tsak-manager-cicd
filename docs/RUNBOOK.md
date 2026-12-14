@@ -35,8 +35,9 @@ Sikeres futáskor a pipeline:
 4. Docker image-et épít a commit SHA azonosítójával;
 5. elindítja a konténert a GitHub runneren;
 6. HTTP-kérésekkel ellenőrzi a health és CRUD funkciókat;
-7. main push esetén TAR artifactként feltölti az image-et;
-8. leállítja és eltávolítja a CI-konténert.
+7. main push esetén TAR artifactként feltölti a Docker image-et 90 napos megőrzéssel;
+8. ZIP-csomagot készít a teljes forráskódból és konfigurációkból, majd ezt is feltölti 90 napos artifactként;
+9. leállítja és eltávolítja a CI-konténert.
 
 ## Elfogadási ellenőrzés
 - [ ] A GitHub Actions workflow zöld.
@@ -45,5 +46,6 @@ Sikeres futáskor a pipeline:
 - [ ] A konténer elindul és a /health 200 választ ad.
 - [ ] A smoke teszt létrehozza, lekéri, módosítja és törli a feladatot.
 - [ ] Main push esetén letölthető Docker image artifact keletkezik.
+- [ ] Main push esetén letölthető forráskód- és konfigurációs ZIP-csomag keletkezik.
 
 A leadás előtt a GitHub Actions tényleges futási eredményét és az artifact megjelenését a repository saját adataival kell dokumentálni.
