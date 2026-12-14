@@ -23,13 +23,13 @@ Az első futás részletes naplójában az alábbiak igazoltak:
 
 ## Artifact
 
-A kezdeti push futás sikeresen feltöltötte a Docker image TAR állományt GitHub Actions artifactként. A frissített #9 futás ezen felül külön ZIP-csomagban a teljes forráskódot és konfigurációkat is közzétette.
+A kezdeti push futás Docker image TAR állományt töltött fel. A frissített #9 futás ezen felül külön ZIP-csomagban a teljes forráskódot és konfigurációkat is közzétette.
 
-Artifact neve: `study-planner-image-1c4384ce4c5a50da5ce6d41ec43ad60a2af5a47f`
+A #9 futás artifactjai:
+- Docker image: `study-planner-image-3d3e5802dedab98731a99cdce5ee0440e0272131`.
+- Forráskód és konfigurációk: `study-planner-source-3d3e5802dedab98731a99cdce5ee0440e0272131`.
 
-Artifact mérete: 61 830 152 bájt (a GitHub által jelzett ZIP méret).
-
-A workflow csak a `main` ágra érkező push eseménynél menti és tölti fel az image-et.
+Mindkét csomag letölthető a [GitHub Actions #9 futás oldaláról](https://github.com/csongormenes2-eng/mini-tsak-manager-cicd/actions/runs/49257268860), az Artifacts szekcióból. A jelenlegi workflow mind a Docker image, mind a forráscsomag artifactját 90 napig őrzi meg.
 
 ## Telepítési hatókör
 
