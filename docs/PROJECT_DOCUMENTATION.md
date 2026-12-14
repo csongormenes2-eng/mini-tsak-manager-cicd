@@ -109,8 +109,9 @@ A pipeline lépései:
 7. Konténer indítása a GitHub Actions runneren.
 8. Health check a `/health` végponton.
 9. HTTP smoke teszt a fő funkciókra.
-10. Main push esetén a Docker image TAR állományának feltöltése GitHub Actions artifactként.
-11. Konténer leállítása és eltávolítása.
+10. Main push esetén a Docker image TAR állományának feltöltése GitHub Actions artifactként, 90 napos megőrzéssel.
+11. ZIP-csomag készítése a teljes forráskódból és konfigurációkból, majd feltöltése GitHub Actions artifactként, szintén 90 napos megőrzéssel.
+12. Konténer leállítása és eltávolítása.
 
 ## 9. A futások bizonyítékai
 
@@ -121,7 +122,7 @@ A GitHub Actions futási eredményei közvetlenül megtekinthetők:
 - [#4 – teljes projekt-dokumentáció feltöltése](https://github.com/csongormenes2-eng/mini-tsak-manager-cicd/actions/runs/48871157087)
 - [#5 – README frissítése](https://github.com/csongormenes2-eng/mini-tsak-manager-cicd/actions/runs/48871175962)
 
-A GitHub Actions felületén a felsorolt futások sikeres (success) eredménnyel zárultak. Az első futás részletes naplója alapján:
+A GitHub Actions felületén a felsorolt futások sikeres (success) eredménnyel zárultak. A pipeline frissített változata a Docker image mellett külön letölthető forráskód- és konfigurációs ZIP-csomagot is készít. Az első futás részletes naplója alapján:
 - a build/szintaxisellenőrzés sikeres;
 - 9 egységteszt sikeres, 0 sikertelen;
 - a Docker image elkészült;
@@ -130,7 +131,7 @@ A GitHub Actions felületén a felsorolt futások sikeres (success) eredménnyel
 - a smoke teszt PASS eredménnyel zárult;
 - a Docker image artifact feltöltése sikeres volt.
 
-A feltöltött artifact neve a commit SHA-t tartalmazza. A GitHub által jelzett ZIP méret 61 830 152 bájt, a megőrzési idő hét nap.
+A feltöltött artifact neve a commit SHA-t tartalmazza. A korábbi image artifact mérete 61 830 152 bájt volt. A jelenlegi workflow a Docker image és a forráscsomag artifactjait 90 napig őrzi meg.
 
 ## 10. Sandbox és telepítési hatókör – fontos pontosítás
 
