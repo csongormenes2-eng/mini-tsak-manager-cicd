@@ -133,6 +133,12 @@ A GitHub Actions felületén a felsorolt futások sikeres (success) eredménnyel
 
 A feltöltött artifact neve a commit SHA-t tartalmazza. A korábbi image artifact mérete 61 830 152 bájt volt. A jelenlegi workflow a Docker image és a forráscsomag artifactjait 90 napig őrzi meg.
 
+A frissített pipeline #9 futásában mindkét artifact feltöltése sikeres volt:
+- Docker image: `study-planner-image-3d3e5802dedab98731a99cdce5ee0440e0272131`.
+- Teljes forráskód és konfigurációk: `study-planner-source-3d3e5802dedab98731a99cdce5ee0440e0272131`.
+
+A két csomag a [#9 futás oldalán](https://github.com/csongormenes2-eng/mini-tsak-manager-cicd/actions/runs/49257268860) az Artifacts résznél tölthető le.
+
 ## 10. Sandbox és telepítési hatókör – fontos pontosítás
 
 A workflow a Docker image-et a GitHub Actions runneren elindítja, és a működését valódi HTTP-kérésekkel ellenőrzi. Ez a feladatkiírásban szereplő CI-sandbox telepítést és annak ellenőrzését valósítja meg.
